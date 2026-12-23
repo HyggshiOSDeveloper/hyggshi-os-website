@@ -519,3 +519,35 @@
     justify-content: space-between;
     gap: 10px;
 }
+
+/* ============ LIGHT MODE: shell popups ============ */
+body.light-mode {
+    --bg-panel: rgba(248, 249, 252, 0.96);
+}
+
+body.light-mode #spotlight-overlay {
+    background: rgba(15, 23, 42, 0.25);
+}
+
+body.light-mode .spotlight-box {
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.25);
+}
+
+body.light-mode .spotlight-kbd,
+body.light-mode .spotlight-item-tag,
+body.light-mode .qs-tile:not(.active),
+body.light-mode .qs-footer-btn,
+body.light-mode .sysmon-card,
+body.light-mode .sysmon-bar {
+    background: rgba(15, 23, 42, 0.07);
+    border-color: rgba(15, 23, 42, 0.12);
+}
+
+body.light-mode .qs-footer-btn:hover,
+body.light-mode .notif-clear-btn:hover {
+    background: rgba(15, 23, 42, 0.13);
+}
+
+body.light-mode .notif-clear-btn:hover {
+    color: var(--text-primary);
+}
