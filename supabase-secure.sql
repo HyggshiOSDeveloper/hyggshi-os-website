@@ -7,6 +7,87 @@ create extension if not exists pgcrypto with schema extensions;
 alter table public.rooms add column if not exists is_public boolean not null default false;
 alter table public.rooms add column if not exists created_by uuid default auth.uid();
 alter table public.app_store_items add column if not exists created_by uuid default auth.uid();
+create extension if not exists unaccent;
+
+-- Older databases may lack columns: add whatever is missing.
+alter table public.users
+    add column if not exists color text not null default '#0984e3',
+    add column if not exists created_at timestamptz not null default now(),
+    add column if not exists avatar_url text,
+    add column if not exists cover_url text,
+    add column if not exists username_key text,
+    add column if not exists bio text,
+    add column if not exists is_admin boolean not null default false,
+    add column if not exists muted_until timestamptz,
+    add column if not exists warnings_count integer not null default 0,
+    add column if not exists global_chat_banned boolean not null default false;
+alter table public.rooms
+    add column if not exists type text not null default 'group',
+    add column if not exists created_at timestamptz not null default now(),
+    add column if not exists avatar_url text,
+    add column if not exists name_key text,
+    add column if not exists is_hidden boolean not null default false,
+    add column if not exists is_admin_only boolean not null default false,
+    add column if not exists expires_at timestamptz,
+    add column if not exists invite_code text,
+    add column if not exists invite_expires_at timestamptz,
+    add column if not exists invite_max_joins integer,
+    add column if not exists invite_join_count integer not null default 0;
+alter table public.messages
+    add column if not exists created_at timestamptz not null default now(),
+    add column if not exists type text not null default 'text',
+    add column if not exists file_url text,
+    add column if not exists sender_id uuid,
+    add column if not exists sender_avatar_url text,
+    add column if not exists reply_to_message_id uuid,
+    add column if not exists reply_to_user_id uuid,
+    add column if not exists reply_to_sender_name text,
+    add column if not exists reply_to_text text;
+alter table public.room_members
+    add column if not exists role text not null default 'member',
+    add column if not exists created_at timestamptz not null default now();
+alter table public.reports
+    add column if not exists created_at timestamptz not null default now(),
+    add column if not exists status text not null default 'open',
+    add column if not exists details text,
+    add column if not exists message_snapshot text;
+alter table public.user_notices
+    add column if not exists created_at timestamptz not null default now(),
+    add column if not exists type text not null default 'info';
+alter table public.app_store_items
+    add column if not exists created_at timestamptz not null default now(),
+    add column if not exists description text,
+    add column if not exists author_name text not null default 'anonymous',
+    add column if not exists is_public boolean not null default true;
+
+create or replace function public.gc_normalize_chat_keys() returns trigger language plpgsql as $$
+begin
+  if tg_table_name = 'users' then
+    new.username_key := regexp_replace(lower(unaccent(trim(new.username))), '[^a-z0-9]+', '', 'g');
+  else
+    new.name_key := regexp_replace(lower(unaccent(trim(new.name))), '[^a-z0-9]+', '', 'g');
+  end if;
+  return new;
+end $$;
+drop trigger if exists gc_users_normalize_keys on public.users;
+create trigger gc_users_normalize_keys before insert or update on public.users
+  for each row execute function public.gc_normalize_chat_keys();
+drop trigger if exists gc_rooms_normalize_keys on public.rooms;
+create trigger gc_rooms_normalize_keys before insert or update on public.rooms
+  for each row execute function public.gc_normalize_chat_keys();
+update public.users set username_key = regexp_replace(lower(unaccent(trim(username))), '[^a-z0-9]+', '', 'g')
+where username_key is distinct from regexp_replace(lower(unaccent(trim(username))), '[^a-z0-9]+', '', 'g');
+
+-- Stop before the password column is dropped if any account could not be migrated.
+do $$
+declare bad text;
+begin
+  select string_agg(username, ', ') into bad from public.users u
+  where coalesce(username_key,'') = ''
+     or exists (select 1 from public.users o where o.username_key = u.username_key and o.id <> u.id);
+  if bad is not null then raise exception 'Rename these duplicate or invalid usernames first: %', bad; end if;
+end $$;
+
 
 -- 1. Move legacy plaintext accounts into Supabase Auth (same ids, bcrypt), then drop the column.
 do $$
@@ -65,13 +146,17 @@ $$ select public.gc_can_read_room(p_room) and not public.gc_is_muted()
 -- 3. Triggers: the server decides identity, roles and moderation.
 create or replace function public.gc_new_auth_user() returns trigger
 language plpgsql security definer set search_path = public, extensions as $$
-declare v_name text := trim(new.raw_user_meta_data->>'username');
+declare
+  v_name text := trim(new.raw_user_meta_data->>'username');
+  v_key text;
 begin
   if v_name is null then return new; end if;
-  -- the login email must belong to the chosen name
-  if split_part(new.email,'@',1) <> regexp_replace(lower(unaccent(v_name)), '[^a-z0-9]+', '', 'g') then
-    raise exception 'username does not match login';
-  end if;
+  v_key := regexp_replace(lower(unaccent(v_name)), '[^a-z0-9]+', '', 'g');
+  if v_key = '' then raise exception 'invalid username'; end if;
+  -- free names held by sign-ups that never entered their code
+  delete from users u using auth.users a
+    where a.id = u.id and u.username_key = v_key and a.email_confirmed_at is null
+      and a.created_at < now() - interval '1 hour';
   insert into users (id, username, color) values (new.id, v_name, '#0984e3') on conflict (id) do nothing;
   return new;
 end $$;
@@ -156,7 +241,8 @@ begin
   new.status := 'open';
   new.reported_user_id := null;
   if new.message_id is not null then
-    select sender_id, room_id into new.reported_user_id, new.room_id from messages where id = new.message_id;
+    select case when sender_id::text ~* '^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$' then sender_id::text::uuid end, room_id
+      into new.reported_user_id, new.room_id from messages where id = new.message_id;
     if not exists (select 1 from users where id = new.reported_user_id) then new.reported_user_id := null; end if;
   end if;
   return new;
@@ -263,9 +349,9 @@ create policy members_delete on public.room_members for delete to authenticated 
 
 create policy messages_read on public.messages for select to authenticated using (public.gc_can_read_room(room_id));
 create policy messages_insert on public.messages for insert to authenticated
-  with check (sender_id = auth.uid() and public.gc_can_post(room_id));
+  with check (sender_id::text = auth.uid()::text and public.gc_can_post(room_id));
 create policy messages_delete on public.messages for delete to authenticated using (
-  sender_id = auth.uid() or public.gc_is_admin() or public.gc_room_role(room_id) in ('owner','deputy'));
+  sender_id::text = auth.uid()::text or public.gc_is_admin() or public.gc_room_role(room_id) in ('owner','deputy'));
 
 create policy reports_read on public.reports for select to authenticated
   using (reporter_user_id = auth.uid() or public.gc_is_admin());

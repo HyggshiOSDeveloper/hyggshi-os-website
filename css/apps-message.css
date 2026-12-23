@@ -2488,3 +2488,9 @@
 .gc-discover-info { flex: 1; min-width: 0; }
 .gc-discover-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gc-public-option { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: 13px; cursor: pointer; }
+
+.gc-otp-step { display: flex; flex-direction: column; gap: 10px; }
+.gc-otp-step[hidden], #gc-register-form[hidden] { display: none; }
+.gc-otp-hint { font-size: 13px; text-align: center; }
+.gc-otp-input { text-align: center; font-size: 24px; letter-spacing: 10px; }
+.gc-setup-card > p { color: #6b7a90 !important; }

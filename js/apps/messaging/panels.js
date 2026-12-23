@@ -137,6 +137,8 @@ function gcApplyEnglishCopy(win) {
     const searchInput = win.querySelector('.gc-sidebar-search input');
     if (searchInput) searchInput.placeholder = 'Search conversations';
 
+    gcSetupOtpUi(win);
+
     const loginUser = win.querySelector('#gc-login-user');
     if (loginUser) loginUser.maxLength = GC_USERNAME_MAX_LENGTH;
 
