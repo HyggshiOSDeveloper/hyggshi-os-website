@@ -247,3 +247,28 @@ async function gcSetGroupPublic(checkbox) {
     room.is_public = isPublic;
     showNotification('Zashi Messaging', isPublic ? 'Group is now public.' : 'Group is now private.');
 }
+
+/* ---------- Change password ---------- */
+
+function gcShowChangePassword() {
+    const modal = gcOpenCommunityModal('Change password', `
+        <div class="gc-settings-card">
+            <input id="gc-new-pass" class="gc-setup-input" type="password" autocomplete="new-password" placeholder="New password (6+ characters)">
+            <input id="gc-new-pass-2" class="gc-setup-input" type="password" autocomplete="new-password" placeholder="Repeat new password">
+        </div>`, `
+        <button class="gc-btn-cancel" type="button" onclick="gcHideModal()">Cancel</button>
+        <button class="gc-btn-primary" type="button" data-submit>Change password</button>`);
+    const submit = modal?.querySelector('[data-submit]');
+    if (!submit) return;
+    submit.onclick = async () => {
+        const password = modal.querySelector('#gc-new-pass').value.trim();
+        if (password.length < 6) return gcNotifyError('Password must be at least 6 characters.');
+        if (password !== modal.querySelector('#gc-new-pass-2').value.trim()) return gcNotifyError('Passwords do not match.');
+        submit.disabled = true;
+        const { error } = await sbClient.auth.updateUser({ password });
+        submit.disabled = false;
+        if (error) return gcNotifyError(error.message);
+        gcHideModal();
+        showNotification('Zashi Messaging', 'Password changed.');
+    };
+}

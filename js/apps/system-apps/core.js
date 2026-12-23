@@ -2281,7 +2281,7 @@ async function appStorePublishSubmit() {
         showNotification('App Store', 'Published publicly. Everyone can see it now.');
         appStoreLoadCommunityItems(win);
     } catch (_) {
-        showNotification('App Store', 'Publish failed. Run the SQL schema update first.', 'error');
+        showNotification('App Store', 'Publish failed. Sign in to Zashi Messaging first.', 'error');
     }
 }
 
@@ -2332,11 +2332,11 @@ async function appStoreDeleteCommunity(itemId) {
     }
 
     try {
-        const { error } = await client.from(APPSTORE_PUBLIC_TABLE).delete().eq('id', item.id);
-        if (error) throw error;
+        const { data: removed, error } = await client.from(APPSTORE_PUBLIC_TABLE).delete().eq('id', item.id).select('id');
+        if (error || !removed?.length) throw error || new Error('not allowed');
         showNotification('App Store', 'App deleted successfully.');
         appStoreLoadCommunityItems();
     } catch (_) {
-        showNotification('App Store', 'Delete failed.', 'error');
+        showNotification('App Store', 'Delete failed. Only the publisher or an admin can delete this.', 'error');
     }
 }

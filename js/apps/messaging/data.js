@@ -163,7 +163,7 @@ async function gcEnsureRoomMembership(roomId = gcCurrentRoom) {
 
     const { error } = await sbClient
         .from(GC_TABLES.roomMembers)
-        .upsert([payload], { onConflict: 'room_id,user_id' });
+        .upsert([payload], { onConflict: 'room_id,user_id', ignoreDuplicates: true });
 
     if (!error) {
         gcMarkGroupJoined(roomId);

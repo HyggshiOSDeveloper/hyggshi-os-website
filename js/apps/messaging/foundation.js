@@ -15,6 +15,8 @@ const GC_TABLES = {
 };
 
 const GC_STORAGE_BUCKET = 'chat-files';
+/* Supabase Auth needs an email; must match supabase-secure.sql */
+const GC_AUTH_EMAIL_DOMAIN = 'users.zashi.app';
 const GC_COLORS = ['#6c5ce7', '#0984e3', '#00b894', '#e17055', '#fd79a8', '#e84393', '#00cec9', '#ff7675', '#74b9ff', '#55efc4', '#ffeaa7', '#fab1a0'];
 const GC_GLOBAL_ROOM_ID = 'global';
 const GC_GLOBAL_ROOM_LABEL = 'Global Chat (Public room)';
@@ -582,20 +584,21 @@ async function gcLogin() {
     }
 
     try {
+        const { data: auth, error: authError } = await sbClient.auth.signInWithPassword({
+            email: `${usernameKey}@${GC_AUTH_EMAIL_DOMAIN}`,
+            password
+        });
+        if (authError) {
+            gcNotifyError('Wrong username or password.');
+            return;
+        }
         const { data, error } = await sbClient
             .from(GC_TABLES.users)
             .select('*')
-            .eq('username_key', usernameKey)
+            .eq('id', auth.user.id)
             .single();
-
         if (error) {
-            gcDebugError('Supabase SQL Error:', error);
             gcNotifyError(gcFormatSupabaseError(error, GC_TABLES.users));
-            return;
-        }
-
-        if (!data || data.password !== password) {
-            gcNotifyError('Wrong username or password.');
             return;
         }
 
@@ -643,53 +646,30 @@ async function gcRegister() {
     }
 
     try {
-        const { data: duplicateUser } = await sbClient
-            .from(GC_TABLES.users)
-            .select('id')
-            .eq('username_key', usernameKey)
-            .maybeSingle();
-
-        if (duplicateUser) {
-            const suggestion = await gcSuggestAvailableUsername(username);
-            if (userInp) {
-                userInp.value = suggestion;
-                userInp.focus();
-                userInp.select();
-            }
-            gcNotifyError(`This username is already taken. Try "${suggestion}".`);
+        const { data: auth, error: authError } = await sbClient.auth.signUp({
+            email: `${usernameKey}@${GC_AUTH_EMAIL_DOMAIN}`,
+            password,
+            options: { data: { username } }
+        });
+        if (authError) {
+            gcDebugError('Sign up error:', authError);
+            gcNotifyError(/already/i.test(authError.message)
+                ? 'This username is already taken.'
+                : `Could not create the account: ${authError.message}`);
             return;
         }
-    } catch (error) {
-        gcDebugError('Check duplicate username error:', error);
-    }
+        if (!auth.session) {
+            gcNotifyError('Registration needs "Confirm email" turned off in Supabase.');
+            return;
+        }
 
-    const color = GC_COLORS[Math.floor(Math.random() * GC_COLORS.length)];
-
-    try {
-        const { data, error } = await sbClient
+        const { data: newUser, error } = await sbClient
             .from(GC_TABLES.users)
-            .insert([{ username, username_key: usernameKey, password, color }])
-            .select();
-
+            .select('*')
+            .eq('id', auth.user.id)
+            .single();
         if (error) {
-            if (error.code === '23505' || error.status === 409) {
-                const suggestion = await gcSuggestAvailableUsername(username);
-                if (userInp) {
-                    userInp.value = suggestion;
-                    userInp.focus();
-                    userInp.select();
-                }
-                gcNotifyError(`This username is already taken. Try "${suggestion}".`);
-                return;
-            }
-            gcDebugError('Supabase SQL Error:', error);
             gcNotifyError(gcFormatSupabaseError(error, GC_TABLES.users));
-            return;
-        }
-
-        const newUser = data?.[0];
-        if (!newUser) {
-            gcNotifyError('Registration failed.');
             return;
         }
 
@@ -1166,6 +1146,13 @@ function gcSortRooms(rooms) {
 
 /* ===== APP LOGIC ===== */
 async function gcStartApp(win) {
+    const { data: sessionData } = await sbClient.auth.getSession();
+    if (sessionData?.session?.user?.id !== gcUserId) {
+        gcUserId = null;
+        localStorage.removeItem('webos-gc-userid');
+        gcShowSetup(win);
+        return;
+    }
     if (!await gcEnsureBackendReady()) return;
     await gcRefreshCurrentUserSession();
     gcClearReplyTarget();
@@ -1257,59 +1244,17 @@ async function gcHandleInviteLink() {
     if (!inviteToken || !sbClient || !gcUserId) return false;
 
     try {
-        const room = gcResolveInviteRoom(inviteToken);
-        if (!room || room.type !== 'group') {
-            gcClearInviteRoomIdFromUrl();
-            gcNotifyError('This invite link is invalid or the group no longer exists.');
-            return false;
-        }
-
-        const { data: existingMembership } = await sbClient
-            .from(GC_TABLES.roomMembers)
-            .select('room_id, user_id')
-            .eq('room_id', room.id)
-            .eq('user_id', gcUserId)
-            .maybeSingle();
-
-        if (!existingMembership) {
-            if (gcIsInviteExpired(room.id)) {
-                gcClearInviteRoomIdFromUrl();
-                gcNotifyError('This invite link has expired.');
-                return false;
-            }
-            if (gcIsInviteJoinLimitReached(room.id)) {
-                gcClearInviteRoomIdFromUrl();
-                gcNotifyError('This invite link has reached its join limit.');
-                return false;
-            }
-        }
-
-        const { error } = await sbClient
-            .from(GC_TABLES.roomMembers)
-            .upsert([{
-                room_id: room.id,
-                user_id: gcUserId,
-                role: 'member'
-            }], { onConflict: 'room_id,user_id', ignoreDuplicates: true });
-
+        const { data: joined, error } = await sbClient.rpc('gc_join_by_invite', { p_token: inviteToken });
         if (error) {
-            gcNotifyError(gcFormatSupabaseError(error, GC_TABLES.roomMembers));
             gcClearInviteRoomIdFromUrl();
+            gcNotifyError(/expired/.test(error.message) ? 'This invite link has expired.'
+                : /full/.test(error.message) ? 'This invite link has reached its join limit.'
+                : 'This invite link is invalid or the group no longer exists.');
             return false;
         }
-
-        if (!existingMembership) {
-            const nextJoinCount = (Number(room.invite_join_count) || 0) + 1;
-            const { error: updateInviteError } = await sbClient
-                .from(GC_TABLES.rooms)
-                .update({ invite_join_count: nextJoinCount })
-                .eq('id', room.id);
-
-            if (!updateInviteError) {
-                room.invite_join_count = nextJoinCount;
-                gcRoomCache = gcRoomCache.map(item => item.id === room.id ? { ...item, invite_join_count: nextJoinCount } : item);
-            }
-        }
+        const room = joined.room;
+        const existingMembership = joined.existed;
+        gcRoomCache = gcSortRooms([...gcRoomCache.filter(item => item.id !== room.id), room]);
 
         gcMarkGroupJoined(room.id);
         gcClearInviteRoomIdFromUrl();

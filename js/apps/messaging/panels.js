@@ -323,7 +323,7 @@ function gcHideSetup(win) {
 function gcEscape(text) {
     const div = document.createElement('div');
     div.textContent = text ?? '';
-    return div.innerHTML;
+    return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 function gcShowLegalModal(type = 'terms') {
@@ -906,34 +906,6 @@ async function gcCheckReportRateLimit(messageId) {
     };
 }
 
-async function gcHandleAutoReportEscalation(reportedUserId, reason = 'policy violation') {
-    if (!sbClient || !reportedUserId) return;
-
-    const { count, error } = await sbClient
-        .from(GC_TABLES.reports)
-        .select('id', { count: 'exact', head: true })
-        .eq('reported_user_id', reportedUserId);
-
-    if (error || !count) return;
-
-    if (count === 3) {
-        await gcCreateSystemNotice(
-            reportedUserId,
-            'Automatic warning',
-            `Your account reached 3 reports for "${reason}". Please fix your behavior to avoid stronger action.`,
-            'warning'
-        );
-        await gcApplyModerationWarning(reportedUserId, reason);
-    }
-
-    if (count === 5) {
-        const muted = await gcMuteUserFor24Hours(reportedUserId, `automatic report threshold for "${reason}"`);
-        if (muted) {
-            showNotification('Zashi Messaging', 'Auto moderation muted a user after 5 reports.');
-        }
-    }
-}
-
 async function gcSubmitReport(messageId) {
     if (!sbClient || !gcUserId || !messageId) return;
     const message = gcGetMessageById(messageId);
@@ -979,10 +951,6 @@ async function gcSubmitReport(messageId) {
         gcDebugError('Submit report error:', error);
         gcNotifyError(gcFormatSupabaseError(error, GC_TABLES.reports));
         return;
-    }
-
-    if (payload.reported_user_id) {
-        await gcHandleAutoReportEscalation(payload.reported_user_id, reason);
     }
 
     // Notify the reporter that their report is being processed
@@ -1642,6 +1610,10 @@ function gcShowSettings() {
                         <span class="material-icons-round">push_pin</span>
                         ${gcIsRoomPinned(gcCurrentRoom) ? 'Unpin conversation' : 'Pin conversation'}
                     </button>
+                    <button class="gc-settings-link" type="button" onclick="gcShowChangePassword()">
+                        <span class="material-icons-round">key</span>
+                        Change password
+                    </button>
                     <button class="gc-settings-link" type="button" onclick="gcShowLegalModal('terms')">
                         <span class="material-icons-round">description</span>
                         Terms of Service
@@ -1722,7 +1694,8 @@ function gcShowSettings() {
     overlay.classList.remove('hidden');
 }
 
-function gcLogout() {
+async function gcLogout() {
+    await sbClient?.auth.signOut();
     localStorage.removeItem('webos-gc-username');
     localStorage.removeItem('webos-gc-userid');
     localStorage.removeItem('webos-gc-color');
@@ -2153,7 +2126,7 @@ async function gcCreateGroup() {
                     room_id: data.id,
                     user_id: gcUserId,
                     role: 'owner'
-                }], { onConflict: 'room_id,user_id' });
+                }], { onConflict: 'room_id,user_id', ignoreDuplicates: true });
             gcMarkGroupJoined(data.id);
             gcRoomCache = gcRoomCache.filter(room => room.id !== data.id);
             gcRoomCache.push(data);
