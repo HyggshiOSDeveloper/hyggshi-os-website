@@ -331,6 +331,8 @@ function gcUpdateHeader(roomId) {
         headerIcon.title = room.type === 'group' ? 'Change group avatar' : (room.type === 'system' ? 'System inbox' : 'Public room');
     }
     const isSystem = room.type === 'system' || room.id === GC_SYSTEM_ROOM_ID;
+    const reportGroupBtn = gcWin?.querySelector('.gc-header-actions .gc-report-group-btn');
+    if (reportGroupBtn) reportGroupBtn.style.display = !isSystem && room.type === 'group' ? 'grid' : 'none';
     if (systemComposeBtn) systemComposeBtn.style.display = isSystem && gcUserIsAdmin ? 'grid' : 'none';
     if (deleteBtn) deleteBtn.style.display = !isSystem && room.type === 'group' && gcCanDeleteGroup(roomId) ? 'grid' : 'none';
     if (shareBtn) shareBtn.style.display = !isSystem && room.type === 'group' && gcCanShareGroupLink(roomId) ? 'grid' : 'none';

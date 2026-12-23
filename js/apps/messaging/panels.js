@@ -125,6 +125,15 @@ function gcApplyEnglishCopy(win) {
     const createBtn = win.querySelector('.gc-create-btn');
     if (createBtn) createBtn.innerHTML = '<span class="material-icons-round">add_comment</span> Create group chat';
 
+    if (createBtn && !win.querySelector('.gc-discover-btn')) {
+        const discoverBtn = document.createElement('button');
+        discoverBtn.type = 'button';
+        discoverBtn.className = 'gc-discover-btn';
+        discoverBtn.innerHTML = '<span class="material-icons-round">explore</span> Discover groups';
+        discoverBtn.addEventListener('click', () => gcShowDiscoverGroups());
+        createBtn.before(discoverBtn);
+    }
+
     const searchInput = win.querySelector('.gc-sidebar-search input');
     if (searchInput) searchInput.placeholder = 'Search conversations';
 
@@ -240,6 +249,7 @@ function gcBuildDefaultModalHtml() {
     return `
         <h3>Create New Group</h3>
         <input type="text" id="gc-group-name" class="gc-setup-input" maxlength="${GC_ROOM_NAME_MAX_LENGTH}" placeholder="Group name...">
+        <label class="gc-public-option"><input type="checkbox" id="gc-group-public"> Public: anyone can find it in Discover</label>
         <div class="gc-modal-actions">
             <button class="gc-btn-cancel" onclick="gcHideModal()">Cancel</button>
             <button class="gc-btn-primary" onclick="gcCreateGroup()">Create</button>
@@ -560,9 +570,14 @@ async function gcRenderAdminReportsList() {
                 </div>
                 ${details ? `<div class="gc-admin-report-details">${details}</div>` : ''}
                 <div class="gc-admin-report-actions">
+                    ${gcIsGroupReport(item) && item.room_id ? `
+                    <button class="gc-member-action" type="button" onclick="gcHideModal(); gcSwitchRoom('${gcEscape(item.room_id)}')">Open group</button>
+                    <button class="gc-member-action" type="button" onclick="gcModerateGroup('${gcEscape(item.room_id)}','hide')">Remove from Discover</button>
+                    <button class="gc-member-action danger" type="button" onclick="gcModerateGroup('${gcEscape(item.room_id)}','lock')">Lock group</button>
+                    <button class="gc-member-action" type="button" onclick="gcModerateGroup('${gcEscape(item.room_id)}','restore')">Restore group</button>` : ''}
                     ${item.message_id && item.room_id ? `<button class="gc-member-action" type="button" onclick="gcOpenReportedMessage('${gcEscape(item.room_id)}','${gcEscape(item.message_id)}')">Jump to message</button>` : ''}
                     ${item.message_id ? `<button class="gc-member-action danger" type="button" onclick="gcDeleteReportedMessage('${gcEscape(item.id)}')">Delete message</button>` : ''}
-                    <button class="gc-member-action" type="button" onclick="gcWarnReportedUser('${gcEscape(item.id)}')">Warn only</button>
+                    ${item.reported_user_id ? `<button class="gc-member-action" type="button" onclick="gcWarnReportedUser('${gcEscape(item.id)}')">Warn only</button>` : ''}
                     ${item.message_id ? `<button class="gc-member-action danger" type="button" onclick="gcDeleteReportedMessageAndWarn('${gcEscape(item.id)}')">Delete + warn</button>` : ''}
                     ${item.message_id ? `<button class="gc-member-action danger" type="button" onclick="gcDeleteReportedMessageAndMute('${gcEscape(item.id)}')">Delete + mute 24h</button>` : ''}
                     <button class="gc-member-action" type="button" onclick="gcUpdateReportStatus('${gcEscape(item.id)}','reviewed')">Mark reviewed</button>
@@ -1548,6 +1563,13 @@ function gcShowSettings() {
                 </div>
             </div>
             ` : ''}
+            ${gcIsGroupRoom() && gcCurrentUserRoomRole === 'owner' ? `
+            <div class="gc-settings-card">
+                <div class="gc-settings-card-title">Group visibility</div>
+                <label class="gc-public-option"><input type="checkbox" ${room?.is_public ? 'checked' : ''} onchange="gcSetGroupPublic(this)"> Public: anyone can find it in Discover</label>
+                <div class="gc-settings-card-note">Private groups can only be joined with an invite link.</div>
+            </div>
+            ` : ''}
             ${gcCanShareGroupLink() ? `
             <div class="gc-settings-card">
                 <div class="gc-settings-card-title">Invite</div>
@@ -2092,7 +2114,8 @@ async function gcCreateGroup() {
         name_key: nameKey,
         type: 'group',
         invite_code: gcGenerateInviteCode(),
-        invite_join_count: 0
+        invite_join_count: 0,
+        is_public: !!gcWin.querySelector('#gc-group-public')?.checked
     };
 
     if (createBtn) {

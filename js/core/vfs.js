@@ -49,3 +49,19 @@ function getVfsNode(path) {
     }
     return node;
 }
+
+function applyVfsBackupObject(backup) {
+    if (!backup || typeof backup !== 'object') return;
+    if (backup['/home']) {
+        vfs['/home'] = backup['/home'];
+    } else if (backup.children && backup.children.home) {
+        vfs['/home'] = backup.children.home;
+    }
+}
+
+(function loadSavedVfs() {
+    try {
+        const raw = localStorage.getItem('webos-vfs-backup');
+        if (raw) applyVfsBackupObject(JSON.parse(raw));
+    } catch (_) { /* ignore corrupt backup */ }
+})();

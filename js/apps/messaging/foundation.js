@@ -82,6 +82,7 @@ let gcSyncInterval = null;
 let gcActiveRoomRequestId = 0;
 let gcPinnedRoomIds = new Set();
 let gcLeftGroupIds = new Set();
+let gcMyRoomIds = new Set();
 let gcMembersPanelOpen = false;
 let gcAvatarUploadMode = 'user';
 let gcCurrentUserRoomRole = 'member';
@@ -164,6 +165,8 @@ function gcCanAccessRoom(room) {
     if (gcIsRoomExpired(room)) return false;
     if (gcIsAdminOnlyRoom(room) && !gcUserIsAdmin) return false;
     if (room.type === 'group' && gcLeftGroupIds.has(room.id)) return false;
+    /* Private groups: members (and admins, for moderation) only */
+    if (room.type === 'group' && !room.is_public && !gcUserIsAdmin && !gcMyRoomIds.has(room.id)) return false;
     return true;
 }
 
@@ -813,12 +816,14 @@ function gcSaveLeftGroups() {
 
 function gcMarkGroupLeft(roomId) {
     if (!roomId) return;
+    gcMyRoomIds.delete(roomId);
     gcLeftGroupIds.add(roomId);
     gcSaveLeftGroups();
 }
 
 function gcMarkGroupJoined(roomId) {
     if (!roomId) return;
+    gcMyRoomIds.add(roomId);
     if (!gcLeftGroupIds.has(roomId)) return;
     gcLeftGroupIds.delete(roomId);
     gcSaveLeftGroups();
@@ -1216,6 +1221,13 @@ async function gcListenRooms(win) {
         return;
     }
 
+    const { data: memberships, error: membershipError } = await sbClient
+        .from(GC_TABLES.roomMembers)
+        .select('room_id')
+        .eq('user_id', gcUserId);
+    if (membershipError) gcDebugError('Load memberships error:', membershipError);
+    else gcMyRoomIds = new Set((memberships || []).map(item => item.room_id));
+
     gcRoomCache = data || [];
     gcRoomCache = gcSortRooms(gcRoomCache);
     gcRenderRoomList(win, gcGetVisibleRooms(gcRoomCache));
@@ -1278,7 +1290,7 @@ async function gcHandleInviteLink() {
                 room_id: room.id,
                 user_id: gcUserId,
                 role: 'member'
-            }], { onConflict: 'room_id,user_id' });
+            }], { onConflict: 'room_id,user_id', ignoreDuplicates: true });
 
         if (error) {
             gcNotifyError(gcFormatSupabaseError(error, GC_TABLES.roomMembers));

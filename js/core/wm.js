@@ -25,6 +25,7 @@ const appMeta = {
     'global-chat': { title: 'Zashi Messaging', icon: 'public', w: 850, h: 600 },
     'app-store': { title: 'App Store', icon: 'storefront', w: 860, h: 560 },
     'camera': { title: 'Camera', icon: 'camera_alt', w: 720, h: 560 },
+    'system-monitor': { title: 'System Monitor', icon: 'monitoring', w: 720, h: 520 },
     'about': { title: 'About Web OS', icon: 'info', w: 420, h: 500 },
 };
 
@@ -159,9 +160,51 @@ function maximizeWindow(wid) {
             width: w.el.style.width, height: w.el.style.height
         };
         w.maximized = true;
+        w.snapped = null;
+        w.el.classList.remove('snapped');
         w.el.classList.add('maximized');
         focusWindow(wid);
     }
+}
+
+function snapWindow(wid, mode) {
+    const w = windows[wid];
+    if (!w) return;
+    if (mode === 'maximize') {
+        if (!w.maximized) maximizeWindow(wid);
+        return;
+    }
+    if (mode === 'restore') {
+        if (w.maximized) { maximizeWindow(wid); return; }
+        if (w.snapped && w.restoreRect) {
+            w.snapped = null;
+            w.el.classList.remove('snapped');
+            w.el.style.left = w.restoreRect.left;
+            w.el.style.top = w.restoreRect.top;
+            w.el.style.width = w.restoreRect.width;
+            w.el.style.height = w.restoreRect.height;
+        }
+        return;
+    }
+    if (!w.snapped && !w.maximized) {
+        w.restoreRect = {
+            left: w.el.style.left, top: w.el.style.top,
+            width: w.el.style.width, height: w.el.style.height
+        };
+    }
+    w.maximized = false;
+    w.el.classList.remove('maximized');
+    w.snapped = mode;
+    w.el.classList.add('snapped');
+    const tb = document.getElementById('taskbar');
+    const tbH = tb ? tb.offsetHeight : 48;
+    const availH = Math.max(240, window.innerHeight - tbH);
+    const halfW = Math.floor(window.innerWidth / 2);
+    w.el.style.top = '0px';
+    w.el.style.height = availH + 'px';
+    w.el.style.width = halfW + 'px';
+    w.el.style.left = mode === 'left' ? '0px' : halfW + 'px';
+    focusWindow(wid);
 }
 
 function focusWindow(wid) {
@@ -186,9 +229,45 @@ function makeDraggable(win, wid) {
     let dragging = false;
     let startX, startY, origLeft, origTop;
     let rafId = null;
+    let pendingSnap = null;
+
+    const updateSnapPreview = (clientX, clientY) => {
+        const preview = document.getElementById('snap-preview');
+        if (!preview) return;
+        const tb = document.getElementById('taskbar');
+        const tbH = tb ? tb.offsetHeight : 48;
+        const availH = Math.max(240, window.innerHeight - tbH);
+
+        if (clientY <= 8) {
+            pendingSnap = 'maximize';
+            preview.style.left = '6px';
+            preview.style.top = '6px';
+            preview.style.width = (window.innerWidth - 12) + 'px';
+            preview.style.height = (availH - 12) + 'px';
+            preview.classList.remove('hidden');
+        } else if (clientX <= 12) {
+            pendingSnap = 'left';
+            preview.style.left = '6px';
+            preview.style.top = '6px';
+            preview.style.width = (Math.floor(window.innerWidth / 2) - 9) + 'px';
+            preview.style.height = (availH - 12) + 'px';
+            preview.classList.remove('hidden');
+        } else if (clientX >= window.innerWidth - 12) {
+            pendingSnap = 'right';
+            preview.style.left = (Math.floor(window.innerWidth / 2) + 3) + 'px';
+            preview.style.top = '6px';
+            preview.style.width = (Math.floor(window.innerWidth / 2) - 9) + 'px';
+            preview.style.height = (availH - 12) + 'px';
+            preview.classList.remove('hidden');
+        } else {
+            pendingSnap = null;
+            preview.classList.add('hidden');
+        }
+    };
 
     const onMouseMove = (e) => {
         if (!dragging) return;
+        updateSnapPreview(e.clientX, e.clientY);
         if (rafId) return;
         rafId = requestAnimationFrame(() => {
             const dx = e.clientX - startX;
@@ -206,6 +285,12 @@ function makeDraggable(win, wid) {
             dragging = false;
             document.body.classList.remove('dragging-window');
             if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+            const preview = document.getElementById('snap-preview');
+            if (preview) preview.classList.add('hidden');
+            if (pendingSnap) {
+                snapWindow(wid, pendingSnap);
+                pendingSnap = null;
+            }
             document.removeEventListener('mousemove', onMouseMove);
             document.removeEventListener('mouseup', onMouseUp);
         }
@@ -215,6 +300,9 @@ function makeDraggable(win, wid) {
         if (e.target.closest('.win-controls')) return;
         const w = windows[wid];
         if (w && w.maximized) return;
+        if (w && w.snapped) {
+            snapWindow(wid, 'restore');
+        }
 
         dragging = true;
         startX = e.clientX;
@@ -354,6 +442,7 @@ function initApp(appId, wid) {
         case 'app-store': initAppStore(win); break;
         case 'camera': initCameraApp(win); break;
         case 'wallpaper-engine': initWallpaperEngine(win); break;
+        case 'system-monitor': initSystemMonitor(win, wid); break;
     }
 }
 
@@ -365,5 +454,6 @@ function destroyApp(appId, wid) {
         case 'chat-ai': chatDestroyWindow(wid); break;
         case 'camera': cameraDestroyWindow(wid); break;
         case 'wallpaper-engine': wpDestroyWindow(wid); break;
+        case 'system-monitor': destroySystemMonitor(wid); break;
     }
 }

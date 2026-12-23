@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="css/apps-weather.css">
     <link rel="stylesheet" href="css/themes.css">
     <link rel="stylesheet" href="css/hyggshi-os.css">
+    <link rel="stylesheet" href="css/shell-enhancements.css">
     <link rel="stylesheet" href="css/apps-wallpaper.css">
     <!-- <link rel="stylesheet" href="css/animations.css"> -->
     <link rel="stylesheet" href="css/apps-cursor.css">
@@ -219,6 +220,11 @@
                         class="material-icons-round" style="color: white">wallpaper</span></div>
                 <span class="icon-label">Wallpaper Engine</span>
             </div>
+            <div class="desktop-icon" data-app="system-monitor" ondblclick="openApp('system-monitor')">
+                <div class="icon-img" style="background: linear-gradient(135deg, #0284c7, #38bdf8)"><span
+                        class="material-icons-round" style="color: white">monitoring</span></div>
+                <span class="icon-label">System Monitor</span>
+            </div>
         </div>
 
         <!-- Windows Container -->
@@ -295,6 +301,9 @@
             <div class="start-app-item" data-app="app-store" onclick="openApp('app-store')">
                 <span class="material-icons-round" style="color: #f59e0b">storefront</span><span>App Store</span>
             </div>
+            <div class="start-app-item" data-app="system-monitor" onclick="openApp('system-monitor')">
+                <span class="material-icons-round">monitoring</span><span>System Monitor</span>
+            </div>
             <div class="start-app-item" data-app="about" onclick="openApp('about')">
                 <span class="material-icons-round">info</span><span>About</span>
             </div>
@@ -322,6 +331,16 @@
         </button>
         <div id="taskbar-apps"></div>
         <div id="system-tray">
+            <div class="tray-icon" id="tray-search" title="Spotlight Search (Ctrl+Space)" onclick="toggleSpotlight()">
+                <span class="material-icons-round">search</span>
+            </div>
+            <div class="tray-icon" id="tray-quick-settings" title="Quick Settings" onclick="toggleQuickSettings()">
+                <span class="material-icons-round">tune</span>
+            </div>
+            <div class="tray-icon" id="tray-notif" title="Notifications" onclick="toggleNotificationCenter()">
+                <span class="material-icons-round">notifications</span>
+                <span class="tray-notif-badge hidden" id="tray-notif-badge">0</span>
+            </div>
             <div class="tray-icon" id="tray-wifi" title="Wi-Fi">
                 <span class="material-icons-round">wifi</span>
             </div>
@@ -344,6 +363,49 @@
         <div class="notif-header">Notifications</div>
         <div class="notif-list" id="notif-list">
             <div class="notif-empty">No new notifications</div>
+        </div>
+    </div>
+
+    <!-- ===== QUICK SETTINGS POPUP ===== -->
+    <div id="quick-settings-popup" class="hidden">
+        <div class="qs-grid">
+            <button class="qs-tile active" id="qs-wifi" onclick="qsToggleWifi()">
+                <span class="material-icons-round">wifi</span><span>Wi-Fi</span>
+            </button>
+            <button class="qs-tile" id="qs-night" onclick="qsToggleNightLight()">
+                <span class="material-icons-round">nightlight</span><span>Night Light</span>
+            </button>
+            <button class="qs-tile" id="qs-dnd" onclick="qsToggleDnd()">
+                <span class="material-icons-round">do_not_disturb_on</span><span>Do Not Disturb</span>
+            </button>
+            <button class="qs-tile active" id="qs-theme" onclick="qsToggleTheme()">
+                <span class="material-icons-round">dark_mode</span><span>Dark Mode</span>
+            </button>
+        </div>
+        <div class="qs-slider-row">
+            <span class="material-icons-round">volume_up</span>
+            <input type="range" id="qs-volume-slider" min="0" max="100" value="80" oninput="qsSetVolume(this.value)">
+        </div>
+        <div class="qs-slider-row">
+            <span class="material-icons-round">brightness_6</span>
+            <input type="range" id="qs-brightness-slider" min="40" max="100" value="100" oninput="qsSetBrightness(this.value)">
+        </div>
+        <div class="qs-footer">
+            <button class="qs-footer-btn" onclick="openApp('system-monitor'); toggleQuickSettings();"><span class="material-icons-round" style="font-size:14px;">monitoring</span>Monitor</button>
+            <button class="qs-footer-btn" onclick="openApp('settings'); toggleQuickSettings();"><span class="material-icons-round" style="font-size:14px;">settings</span>Settings</button>
+            <button class="qs-footer-btn" onclick="if(typeof lockOS==='function') lockOS(); toggleQuickSettings();"><span class="material-icons-round" style="font-size:14px;">lock</span>Lock</button>
+        </div>
+    </div>
+
+    <!-- ===== SPOTLIGHT SEARCH ===== -->
+    <div id="spotlight-overlay" class="hidden">
+        <div class="spotlight-box">
+            <div class="spotlight-input-wrap">
+                <span class="material-icons-round">search</span>
+                <input type="text" id="spotlight-input" placeholder="Search apps, files, math (e.g. 24*7), or actions..." autocomplete="off">
+                <span class="spotlight-kbd">ESC</span>
+            </div>
+            <div class="spotlight-results" id="spotlight-results"></div>
         </div>
     </div>
 
@@ -983,8 +1045,8 @@
                         </div>
                         <div class="about-info">
                             <h4>Hyggshi OS Web Edition</h4>
-                            <p>Version: 1.4.0 Beta 56 (Spring 2026 Update)</p>
-                            <p>Codename: Verdant Valley</p>
+                            <p>Version: 1.5.0 (Bridge and Island)</p>
+                            <p>Codename: Bridge and Island</p>
                             <p>A premium browser-based desktop environment designed for visual excellence and modular
                                 performance.</p>
                             <p>Featuring an advanced security kernel, multi-user support, and integrated AI assistant. 
@@ -1431,14 +1493,30 @@
     </template>
 
     <!-- About -->
+    <template id="tmpl-system-monitor">
+        <div class="sysmon-container">
+            <div class="sysmon-tabs">
+                <div class="sysmon-tab-group">
+                    <button class="sysmon-tab active" data-tab="processes">Processes</button>
+                    <button class="sysmon-tab" data-tab="performance">Performance &amp; Backup</button>
+                </div>
+                <div style="display:flex;gap:6px;">
+                    <button class="qs-footer-btn" onclick="exportOsBackup()"><span class="material-icons-round" style="font-size:14px;">download</span>Backup</button>
+                    <button class="qs-footer-btn" onclick="triggerImportOsBackup()"><span class="material-icons-round" style="font-size:14px;">upload</span>Restore</button>
+                </div>
+            </div>
+            <div class="sysmon-body"></div>
+        </div>
+    </template>
+
     <template id="tmpl-about">
         <div class="app-about">
             <div class="about-logo large">
                 <span class="material-icons-round">desktop_windows</span>
             </div>
             <h2>Hyggshi OS Web Edition</h2>
-            <p class="about-version">Version 1.4.0 Beta 56</p>
-            <p class="about-codename">Codename: Verdant Valley</p>
+            <p class="about-version">Version 1.5.0</p>
+            <p class="about-codename">Codename: Bridge and Island</p>
             <div class="about-details">
                 <p>A modern, browser-based desktop operating system</p>
                 <p>Built with HTML5, CSS3 & JavaScript</p>
@@ -2132,8 +2210,10 @@
     <script src="js/apps/messaging/data.js"></script>
     <script src="js/apps/messaging/interactions.js"></script>
     <script src="js/apps/messaging/panels.js"></script>
+    <script src="js/apps/messaging/community.js"></script>
     <script src="js/apps/Wallpaper/wallpaper.js"></script>
     <script src="js/apps/camera/camera.js"></script>
+    <script src="js/core/shell-enhancements.js"></script>
     <script src="js/core/main.js"></script>
     <!-- Desktop Environment Modules -->
     <script src="js/DE/xfce/main.js"></script>

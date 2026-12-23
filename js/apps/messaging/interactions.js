@@ -41,6 +41,18 @@ function gcBindHeaderActions(win) {
         actions.insertBefore(leaveBtn, findButtonByIcon('search') || actions.firstChild);
     }
 
+    if (!findButtonByRole('report-group')) {
+        const reportBtn = document.createElement('button');
+        reportBtn.className = 'gc-header-btn gc-report-group-btn';
+        reportBtn.dataset.gcRole = 'report-group';
+        reportBtn.style.display = 'none';
+        reportBtn.title = 'Report group';
+        reportBtn.setAttribute('aria-label', 'Report group');
+        reportBtn.innerHTML = '<span class="material-icons-round">flag</span>';
+        reportBtn.addEventListener('click', () => gcShowReportGroupModal());
+        actions.insertBefore(reportBtn, findButtonByIcon('search') || actions.firstChild);
+    }
+
     const headerButtons = actions?.querySelectorAll('.gc-header-btn') || [];
     headerButtons.forEach(btn => {
         const icon = btn.querySelector('.material-icons-round')?.textContent?.trim();
