@@ -52,7 +52,13 @@ const GC_THEMES = [
     { id: 'default', name: 'Sky Glass', description: 'Light blue default look' },
     { id: 'sunset', name: 'Sunset Pop', description: 'Warm coral and peach panels' },
     { id: 'forest', name: 'Forest Mint', description: 'Soft green layered workspace' },
-    { id: 'midnight', name: 'Midnight Ink', description: 'Dark blue focus mode' }
+    { id: 'midnight', name: 'Midnight Ink', description: 'Dark blue focus mode', dark: true },
+    { id: 'ocean', name: 'Ocean Breeze', description: 'Cool teal and aqua' },
+    { id: 'sakura', name: 'Sakura Bloom', description: 'Soft pink blossom' },
+    { id: 'lavender', name: 'Lavender Dream', description: 'Gentle purple haze' },
+    { id: 'oled', name: 'OLED Black', description: 'Pure black, saves battery', dark: true },
+    { id: 'dracula', name: 'Dracula', description: 'Purple on charcoal', dark: true },
+    { id: 'cyber', name: 'Cyber Neon', description: 'Neon cyan night', dark: true }
 ];
 
 let sbClient = null;
@@ -194,6 +200,8 @@ function gcApplyTheme(themeId = gcThemeId, win = gcWin) {
     if (!root) return;
     root.classList.remove(...GC_THEMES.map(item => `gc-theme-${item.id}`));
     root.classList.add(`gc-theme-${nextTheme}`);
+    /* dark styles build on the midnight rules */
+    if (GC_THEMES.find(item => item.id === nextTheme)?.dark) root.classList.add('gc-theme-midnight');
 }
 
 function gcEncodeStickerToken(stickerId) {

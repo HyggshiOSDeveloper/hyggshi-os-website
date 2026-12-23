@@ -2494,3 +2494,276 @@
 .gc-otp-hint { font-size: 13px; text-align: center; }
 .gc-otp-input { text-align: center; font-size: 24px; letter-spacing: 10px; }
 .gc-setup-card > p { color: #6b7a90 !important; }
+
+/* ===== DARK MODE FIXES (midnight and the other dark styles) ===== */
+.app-globalchat.gc-theme-midnight .gc-input-area,
+.app-globalchat.gc-theme-midnight .gc-input-area.gc-readonly-room { background: #0d1424; border-color: rgba(130,152,190,.14); }
+.app-globalchat.gc-theme-midnight .gc-input-area.drag-over { background: #15233d; }
+.app-globalchat.gc-theme-midnight .gc-messages { background: transparent; }
+.app-globalchat.gc-theme-midnight .gc-main { background: #0b1220; }
+.app-globalchat.gc-theme-midnight .gc-sidebar-search { background: rgba(20,31,52,.9); border-color: rgba(130,152,190,.18); color: #9fb0cc; }
+.app-globalchat.gc-theme-midnight .gc-sidebar-search input::placeholder,
+.app-globalchat.gc-theme-midnight .gc-input-box textarea::placeholder { color: #7f90ad; }
+.app-globalchat.gc-theme-midnight .gc-composer-tools .material-icons-round,
+.app-globalchat.gc-theme-midnight .gc-input-box .material-icons-round,
+.app-globalchat.gc-theme-midnight .gc-header-btn { color: #a9bcdb; }
+.app-globalchat.gc-theme-midnight .gc-send-btn .material-icons-round { color: #fff; }
+.app-globalchat.gc-theme-midnight .gc-msg.sent .gc-msg-bubble { background: linear-gradient(180deg,#2563eb,#1d4ed8); color: #fff; }
+
+/* ===== Ocean Breeze ===== */
+.app-globalchat.gc-theme-ocean { background: #e6fafc; color: #0b3038; }
+.app-globalchat.gc-theme-ocean::before { background: radial-gradient(circle at top left, rgba(8,145,178,.18), transparent 30%); }
+.app-globalchat.gc-theme-ocean .gc-sidebar { background: #f2fdfe; border-right-color: rgba(8,145,178,.18); }
+.app-globalchat.gc-theme-ocean .gc-main,
+.app-globalchat.gc-theme-ocean .gc-input-area,
+.app-globalchat.gc-theme-ocean .gc-input-area.gc-readonly-room { background: #eaf8fb; border-color: rgba(8,145,178,.18); }
+.app-globalchat.gc-theme-ocean .gc-sidebar-header,
+.app-globalchat.gc-theme-ocean .gc-chat-header,
+.app-globalchat.gc-theme-ocean .gc-members-panel { background: #f4fdff; border-color: rgba(8,145,178,.18); }
+.app-globalchat.gc-theme-ocean .gc-input-box,
+.app-globalchat.gc-theme-ocean .gc-sidebar-search,
+.app-globalchat.gc-theme-ocean .gc-msg-bubble,
+.app-globalchat.gc-theme-ocean .gc-member-item,
+.app-globalchat.gc-theme-ocean .gc-settings-modal,
+.app-globalchat.gc-theme-ocean .gc-settings-card,
+.app-globalchat.gc-theme-ocean .gc-settings-tile,
+.app-globalchat.gc-theme-ocean .gc-settings-link,
+.app-globalchat.gc-theme-ocean .gc-theme-tile,
+.app-globalchat.gc-theme-ocean .gc-settings-profile { background: #ffffff; border-color: rgba(8,145,178,.18); color: #0b3038; }
+.app-globalchat.gc-theme-ocean .gc-chat-header-name,
+.app-globalchat.gc-theme-ocean .gc-room-name,
+.app-globalchat.gc-theme-ocean .gc-user-name,
+.app-globalchat.gc-theme-ocean .gc-settings-card-title,
+.app-globalchat.gc-theme-ocean .gc-settings-tile-title,
+.app-globalchat.gc-theme-ocean .gc-theme-name,
+.app-globalchat.gc-theme-ocean .gc-input-box textarea,
+.app-globalchat.gc-theme-ocean .gc-sidebar-search input,
+.app-globalchat.gc-theme-ocean .gc-modal h3 { color: #0b3038; }
+.app-globalchat.gc-theme-ocean .gc-chat-header-status,
+.app-globalchat.gc-theme-ocean .gc-room-preview,
+.app-globalchat.gc-theme-ocean .gc-user-subtitle,
+.app-globalchat.gc-theme-ocean .gc-settings-card-note,
+.app-globalchat.gc-theme-ocean .gc-theme-desc { color: #4f747c; }
+.app-globalchat.gc-theme-ocean .gc-room-item { background: transparent; color: #0b3038; }
+.app-globalchat.gc-theme-ocean .gc-room-item.active,
+.app-globalchat.gc-theme-ocean .gc-theme-tile.active { background: #ffffff; box-shadow: inset 0 0 0 2px #0891b2; }
+.app-globalchat.gc-theme-ocean .gc-msg.sent .gc-msg-bubble,
+.app-globalchat.gc-theme-ocean .gc-send-btn { background: linear-gradient(180deg, #0891b2, #0e7490); color: #fff; }
+.app-globalchat .gc-theme-preview-ocean { background: #e6fafc; }
+.app-globalchat .gc-theme-preview-ocean::before { background: #f2fdfe; border-right: 1px solid rgba(8,145,178,.18); }
+.app-globalchat .gc-theme-preview-ocean::after { background: #0891b2; box-shadow: 0 22px 0 #ffffff; }
+
+/* ===== Sakura Bloom ===== */
+.app-globalchat.gc-theme-sakura { background: #fff0f5; color: #46192d; }
+.app-globalchat.gc-theme-sakura::before { background: radial-gradient(circle at top left, rgba(219,39,119,.16), transparent 30%); }
+.app-globalchat.gc-theme-sakura .gc-sidebar { background: #fff8fb; border-right-color: rgba(219,39,119,.16); }
+.app-globalchat.gc-theme-sakura .gc-main,
+.app-globalchat.gc-theme-sakura .gc-input-area,
+.app-globalchat.gc-theme-sakura .gc-input-area.gc-readonly-room { background: #fdf0f5; border-color: rgba(219,39,119,.16); }
+.app-globalchat.gc-theme-sakura .gc-sidebar-header,
+.app-globalchat.gc-theme-sakura .gc-chat-header,
+.app-globalchat.gc-theme-sakura .gc-members-panel { background: #fff7fa; border-color: rgba(219,39,119,.16); }
+.app-globalchat.gc-theme-sakura .gc-input-box,
+.app-globalchat.gc-theme-sakura .gc-sidebar-search,
+.app-globalchat.gc-theme-sakura .gc-msg-bubble,
+.app-globalchat.gc-theme-sakura .gc-member-item,
+.app-globalchat.gc-theme-sakura .gc-settings-modal,
+.app-globalchat.gc-theme-sakura .gc-settings-card,
+.app-globalchat.gc-theme-sakura .gc-settings-tile,
+.app-globalchat.gc-theme-sakura .gc-settings-link,
+.app-globalchat.gc-theme-sakura .gc-theme-tile,
+.app-globalchat.gc-theme-sakura .gc-settings-profile { background: #ffffff; border-color: rgba(219,39,119,.16); color: #46192d; }
+.app-globalchat.gc-theme-sakura .gc-chat-header-name,
+.app-globalchat.gc-theme-sakura .gc-room-name,
+.app-globalchat.gc-theme-sakura .gc-user-name,
+.app-globalchat.gc-theme-sakura .gc-settings-card-title,
+.app-globalchat.gc-theme-sakura .gc-settings-tile-title,
+.app-globalchat.gc-theme-sakura .gc-theme-name,
+.app-globalchat.gc-theme-sakura .gc-input-box textarea,
+.app-globalchat.gc-theme-sakura .gc-sidebar-search input,
+.app-globalchat.gc-theme-sakura .gc-modal h3 { color: #46192d; }
+.app-globalchat.gc-theme-sakura .gc-chat-header-status,
+.app-globalchat.gc-theme-sakura .gc-room-preview,
+.app-globalchat.gc-theme-sakura .gc-user-subtitle,
+.app-globalchat.gc-theme-sakura .gc-settings-card-note,
+.app-globalchat.gc-theme-sakura .gc-theme-desc { color: #8a5a6e; }
+.app-globalchat.gc-theme-sakura .gc-room-item { background: transparent; color: #46192d; }
+.app-globalchat.gc-theme-sakura .gc-room-item.active,
+.app-globalchat.gc-theme-sakura .gc-theme-tile.active { background: #ffffff; box-shadow: inset 0 0 0 2px #db2777; }
+.app-globalchat.gc-theme-sakura .gc-msg.sent .gc-msg-bubble,
+.app-globalchat.gc-theme-sakura .gc-send-btn { background: linear-gradient(180deg, #db2777, #be185d); color: #fff; }
+.app-globalchat .gc-theme-preview-sakura { background: #fff0f5; }
+.app-globalchat .gc-theme-preview-sakura::before { background: #fff8fb; border-right: 1px solid rgba(219,39,119,.16); }
+.app-globalchat .gc-theme-preview-sakura::after { background: #db2777; box-shadow: 0 22px 0 #ffffff; }
+
+/* ===== Lavender Dream ===== */
+.app-globalchat.gc-theme-lavender { background: #f3efff; color: #2a1f4a; }
+.app-globalchat.gc-theme-lavender::before { background: radial-gradient(circle at top left, rgba(124,58,237,.16), transparent 30%); }
+.app-globalchat.gc-theme-lavender .gc-sidebar { background: #faf8ff; border-right-color: rgba(124,58,237,.16); }
+.app-globalchat.gc-theme-lavender .gc-main,
+.app-globalchat.gc-theme-lavender .gc-input-area,
+.app-globalchat.gc-theme-lavender .gc-input-area.gc-readonly-room { background: #f2eefd; border-color: rgba(124,58,237,.16); }
+.app-globalchat.gc-theme-lavender .gc-sidebar-header,
+.app-globalchat.gc-theme-lavender .gc-chat-header,
+.app-globalchat.gc-theme-lavender .gc-members-panel { background: #f9f6ff; border-color: rgba(124,58,237,.16); }
+.app-globalchat.gc-theme-lavender .gc-input-box,
+.app-globalchat.gc-theme-lavender .gc-sidebar-search,
+.app-globalchat.gc-theme-lavender .gc-msg-bubble,
+.app-globalchat.gc-theme-lavender .gc-member-item,
+.app-globalchat.gc-theme-lavender .gc-settings-modal,
+.app-globalchat.gc-theme-lavender .gc-settings-card,
+.app-globalchat.gc-theme-lavender .gc-settings-tile,
+.app-globalchat.gc-theme-lavender .gc-settings-link,
+.app-globalchat.gc-theme-lavender .gc-theme-tile,
+.app-globalchat.gc-theme-lavender .gc-settings-profile { background: #ffffff; border-color: rgba(124,58,237,.16); color: #2a1f4a; }
+.app-globalchat.gc-theme-lavender .gc-chat-header-name,
+.app-globalchat.gc-theme-lavender .gc-room-name,
+.app-globalchat.gc-theme-lavender .gc-user-name,
+.app-globalchat.gc-theme-lavender .gc-settings-card-title,
+.app-globalchat.gc-theme-lavender .gc-settings-tile-title,
+.app-globalchat.gc-theme-lavender .gc-theme-name,
+.app-globalchat.gc-theme-lavender .gc-input-box textarea,
+.app-globalchat.gc-theme-lavender .gc-sidebar-search input,
+.app-globalchat.gc-theme-lavender .gc-modal h3 { color: #2a1f4a; }
+.app-globalchat.gc-theme-lavender .gc-chat-header-status,
+.app-globalchat.gc-theme-lavender .gc-room-preview,
+.app-globalchat.gc-theme-lavender .gc-user-subtitle,
+.app-globalchat.gc-theme-lavender .gc-settings-card-note,
+.app-globalchat.gc-theme-lavender .gc-theme-desc { color: #6b5f8c; }
+.app-globalchat.gc-theme-lavender .gc-room-item { background: transparent; color: #2a1f4a; }
+.app-globalchat.gc-theme-lavender .gc-room-item.active,
+.app-globalchat.gc-theme-lavender .gc-theme-tile.active { background: #ffffff; box-shadow: inset 0 0 0 2px #7c3aed; }
+.app-globalchat.gc-theme-lavender .gc-msg.sent .gc-msg-bubble,
+.app-globalchat.gc-theme-lavender .gc-send-btn { background: linear-gradient(180deg, #7c3aed, #6d28d9); color: #fff; }
+.app-globalchat .gc-theme-preview-lavender { background: #f3efff; }
+.app-globalchat .gc-theme-preview-lavender::before { background: #faf8ff; border-right: 1px solid rgba(124,58,237,.16); }
+.app-globalchat .gc-theme-preview-lavender::after { background: #7c3aed; box-shadow: 0 22px 0 #ffffff; }
+
+/* ===== OLED Black ===== */
+.app-globalchat.gc-theme-midnight.gc-theme-oled { background: #000000; color: #f2f2f2; }
+.app-globalchat.gc-theme-midnight.gc-theme-oled::before { background: radial-gradient(circle at top left, rgba(255,255,255,.12), transparent 30%); }
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-sidebar { background: #000000; border-right-color: rgba(255,255,255,.12); }
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-main,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-input-area,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-input-area.gc-readonly-room { background: #000000; border-color: rgba(255,255,255,.12); }
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-sidebar-header,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-chat-header,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-members-panel { background: #050505; border-color: rgba(255,255,255,.12); }
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-input-box,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-sidebar-search,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-msg-bubble,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-member-item,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-settings-modal,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-settings-card,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-settings-tile,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-settings-link,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-theme-tile,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-settings-profile { background: #121212; border-color: rgba(255,255,255,.12); color: #f2f2f2; }
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-chat-header-name,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-room-name,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-user-name,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-settings-card-title,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-settings-tile-title,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-theme-name,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-input-box textarea,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-sidebar-search input,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-modal h3 { color: #f2f2f2; }
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-chat-header-status,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-room-preview,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-user-subtitle,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-settings-card-note,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-theme-desc { color: #9a9a9a; }
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-room-item { background: transparent; color: #f2f2f2; }
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-room-item.active,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-theme-tile.active { background: #121212; box-shadow: inset 0 0 0 2px #2563eb; }
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-msg.sent .gc-msg-bubble,
+.app-globalchat.gc-theme-midnight.gc-theme-oled .gc-send-btn { background: linear-gradient(180deg, #2563eb, #1d4ed8); color: #fff; }
+.app-globalchat .gc-theme-preview-oled { background: #000000; }
+.app-globalchat .gc-theme-preview-oled::before { background: #000000; border-right: 1px solid rgba(255,255,255,.12); }
+.app-globalchat .gc-theme-preview-oled::after { background: #2563eb; box-shadow: 0 22px 0 #121212; }
+
+/* ===== Dracula ===== */
+.app-globalchat.gc-theme-midnight.gc-theme-dracula { background: #282a36; color: #f8f8f2; }
+.app-globalchat.gc-theme-midnight.gc-theme-dracula::before { background: radial-gradient(circle at top left, rgba(189,147,249,.22), transparent 30%); }
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-sidebar { background: #21222c; border-right-color: rgba(189,147,249,.22); }
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-main,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-input-area,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-input-area.gc-readonly-room { background: #282a36; border-color: rgba(189,147,249,.22); }
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-sidebar-header,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-chat-header,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-members-panel { background: #242530; border-color: rgba(189,147,249,.22); }
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-input-box,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-sidebar-search,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-msg-bubble,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-member-item,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-settings-modal,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-settings-card,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-settings-tile,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-settings-link,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-theme-tile,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-settings-profile { background: #343746; border-color: rgba(189,147,249,.22); color: #f8f8f2; }
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-chat-header-name,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-room-name,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-user-name,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-settings-card-title,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-settings-tile-title,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-theme-name,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-input-box textarea,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-sidebar-search input,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-modal h3 { color: #f8f8f2; }
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-chat-header-status,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-room-preview,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-user-subtitle,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-settings-card-note,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-theme-desc { color: #a9aec8; }
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-room-item { background: transparent; color: #f8f8f2; }
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-room-item.active,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-theme-tile.active { background: #343746; box-shadow: inset 0 0 0 2px #8b5cf6; }
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-msg.sent .gc-msg-bubble,
+.app-globalchat.gc-theme-midnight.gc-theme-dracula .gc-send-btn { background: linear-gradient(180deg, #8b5cf6, #7c3aed); color: #fff; }
+.app-globalchat .gc-theme-preview-dracula { background: #282a36; }
+.app-globalchat .gc-theme-preview-dracula::before { background: #21222c; border-right: 1px solid rgba(189,147,249,.22); }
+.app-globalchat .gc-theme-preview-dracula::after { background: #8b5cf6; box-shadow: 0 22px 0 #343746; }
+
+/* ===== Cyber Neon ===== */
+.app-globalchat.gc-theme-midnight.gc-theme-cyber { background: #070b17; color: #e7fbff; }
+.app-globalchat.gc-theme-midnight.gc-theme-cyber::before { background: radial-gradient(circle at top left, rgba(34,211,238,.28), transparent 30%); }
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-sidebar { background: #090e1d; border-right-color: rgba(34,211,238,.28); }
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-main,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-input-area,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-input-area.gc-readonly-room { background: #070b17; border-color: rgba(34,211,238,.28); }
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-sidebar-header,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-chat-header,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-members-panel { background: #0b1224; border-color: rgba(34,211,238,.28); }
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-input-box,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-sidebar-search,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-msg-bubble,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-member-item,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-settings-modal,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-settings-card,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-settings-tile,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-settings-link,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-theme-tile,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-settings-profile { background: #101a30; border-color: rgba(34,211,238,.28); color: #e7fbff; }
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-chat-header-name,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-room-name,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-user-name,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-settings-card-title,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-settings-tile-title,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-theme-name,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-input-box textarea,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-sidebar-search input,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-modal h3 { color: #e7fbff; }
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-chat-header-status,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-room-preview,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-user-subtitle,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-settings-card-note,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-theme-desc { color: #8fb4c4; }
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-room-item { background: transparent; color: #e7fbff; }
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-room-item.active,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-theme-tile.active { background: #101a30; box-shadow: inset 0 0 0 2px #0e7490; }
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-msg.sent .gc-msg-bubble,
+.app-globalchat.gc-theme-midnight.gc-theme-cyber .gc-send-btn { background: linear-gradient(180deg, #0e7490, #a21caf); color: #fff; }
+.app-globalchat .gc-theme-preview-cyber { background: #070b17; }
+.app-globalchat .gc-theme-preview-cyber::before { background: #090e1d; border-right: 1px solid rgba(34,211,238,.28); }
+.app-globalchat .gc-theme-preview-cyber::after { background: #0e7490; box-shadow: 0 22px 0 #101a30; }
