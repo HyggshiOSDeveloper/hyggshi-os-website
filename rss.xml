@@ -10,8 +10,6 @@
       <guid isPermaLink="false">2026-12-28-Update-Nexcode</guid>
       <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
       <description>NexCode IDE 4.3.0 introduces an isolated Node.js Extension Host, IndexedDB-backed Web Extensions, live Git gutter &amp; quick diff peek, a real-time PROBLEMS diagnostics panel, and major startup stability fixes.</description>
-      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/28-12-2026/nexcode-4-3-0.png" type="image/png" length="0"/>
-      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/28-12-2026/nexcode-4-3-0.png" medium="image"/>
     </item>
     <item>
       <title>Research: Moving our browser from Python to C++</title>
