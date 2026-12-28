@@ -5,6 +5,24 @@
     <link>https://hyggshi-os-website.pages.dev/news.html</link>
     <description>Hyggshi OS latest updates</description>
     <item>
+      <title>NexCode IDE v4.3.0: Node.js Extension Host, Web Extensions &amp; a VS Code–Class Workbench</title>
+      <link>https://hyggshi-os-website.pages.dev/post.html?slug=2026-12-28-Update-Nexcode</link>
+      <guid isPermaLink="false">2026-12-28-Update-Nexcode</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>NexCode IDE 4.3.0 introduces an isolated Node.js Extension Host, IndexedDB-backed Web Extensions, live Git gutter &amp; quick diff peek, a real-time PROBLEMS diagnostics panel, and major startup stability fixes.</description>
+      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/28-12-2026/nexcode-4-3-0.png" type="image/png" length="0"/>
+      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/28-12-2026/nexcode-4-3-0.png" medium="image"/>
+    </item>
+    <item>
+      <title>Research: Moving our browser from Python to C++</title>
+      <link>https://hyggshi-os-website.pages.dev/post.html?slug=2026-11-14-Research-browser</link>
+      <guid isPermaLink="false">2026-11-14-Research-browser</guid>
+      <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Our browser started as Python + Qt WebEngine. We&apos;re researching a rewrite of the core in C++ with the same Qt WebEngine underneath. Same UI, same features, a different foundation. No release date yet.</description>
+      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/14-11-2026/browser1.svg" type="image/png" length="0"/>
+      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/14-11-2026/browser1.svg" medium="image"/>
+    </item>
+    <item>
       <title>Introducing HFD — Hyggshi Framework Desktop</title>
       <link>https://hyggshi-os-website.pages.dev/post.html?slug=2026-10-24-Release-HFD</link>
       <guid isPermaLink="false">2026-10-24-Release-HFD</guid>
@@ -57,6 +75,15 @@
       <description>A new game, huh?</description>
       <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/17-07-2026/Game1.png" type="image/png" length="0"/>
       <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/17-07-2026/Game1.png" medium="image"/>
+    </item>
+    <item>
+      <title>Game cross-platform</title>
+      <link>https://hyggshi-os-website.pages.dev/post.html?slug=2026-07-17-New-UVZ</link>
+      <guid isPermaLink="false">2026-07-17-New-UVZ</guid>
+      <pubDate>Fri, 17 Jul 2026 00:00:00 GMT</pubDate>
+      <description>cross-platform, huh?</description>
+      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/18-07-2026/cross-platform.png" type="image/png" length="0"/>
+      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/18-07-2026/cross-platform.png" medium="image"/>
     </item>
     <item>
       <title>Introducing Emojis on Zashi</title>
