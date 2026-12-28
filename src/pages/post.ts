@@ -1,8 +1,5 @@
+import { marked } from 'marked';
 import { formatPostDate, loadPost } from '../news';
-
-declare const marked: {
-  parse: (src: string) => string;
-};
 
 const container = document.getElementById('post-content');
 const escapeHtml = (value = ''): string =>
@@ -28,7 +25,7 @@ async function initPost(): Promise<void> {
     const image = post.cover || post.image;
     document.title = `${post.title || 'Post'} – Hyggshi OS`;
 
-    const htmlContent = typeof marked !== 'undefined' ? marked.parse(post.content) : post.content;
+    const htmlContent = await marked.parse(post.content);
 
     container.innerHTML = `
       <header class="post-header">
