@@ -1,6 +1,6 @@
 ---
 title: "NexCode IDE v4.3.1: Linux Packaging & chrome-sandbox Hotfix"
-date: 2026-12-28
+date: 2026-12-29
 category: "Update"
 excerpt: "NexCode IDE 4.3.1 fixes missing runtime dependency fflate in packaged builds and configures chrome-sandbox SUID permissions cleanly on Ubuntu 24.04+ and other Linux distributions."
 cover: "/Resources/posts/28-12-2026/nexcode-4-3-0.png"
