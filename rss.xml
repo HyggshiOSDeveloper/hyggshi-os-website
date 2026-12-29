@@ -5,13 +5,22 @@
     <link>https://hyggshi-os-website.pages.dev/news.html</link>
     <description>Hyggshi OS latest updates</description>
     <item>
-      <title>NexCode IDE v4.3.1: Linux Packaging & chrome-sandbox Hotfix</title>
+      <title>Introducing NexCode IDE Insider: Dedicated Builds, CI &amp; Separate Update Channels</title>
+      <link>https://hyggshi-os-website.pages.dev/post.html?slug=2026-12-29-New-Nexcode-Insider</link>
+      <guid isPermaLink="false">2026-12-29-New-Nexcode-Insider</guid>
+      <pubDate>Tue, 29 Dec 2026 01:00:00 GMT</pubDate>
+      <description>NexCode IDE now has a dedicated Insider branch with automated CI/CD, date-stamped prerelease versioning (e.g. 4.4.0-insider.20261229), and strict Stable vs Insider update channel separation.</description>
+      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/29-12-2026/image.png" length="148808" type="image/png" />
+      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/29-12-2026/image.png" medium="image" type="image/png" />
+    </item>
+    <item>
+      <title>NexCode IDE v4.3.1: Linux Packaging &amp; chrome-sandbox Hotfix</title>
       <link>https://hyggshi-os-website.pages.dev/post.html?slug=2026-12-29-fix-Nexcode</link>
       <guid isPermaLink="false">2026-12-29-fix-Nexcode</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
       <description>NexCode IDE 4.3.1 fixes missing runtime dependency fflate in packaged builds and configures chrome-sandbox SUID permissions cleanly on Ubuntu 24.04+ and other Linux distributions.</description>
-      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/28-12-2026/Nexcode-4.3.1.png" type="image/png" length="0"/>
-      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/28-12-2026/Nexcode-4.3.1.png" medium="image"/>
+      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/28-12-2026/nexcode-4-3-0.png" length="22996" type="image/png" />
+      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/28-12-2026/nexcode-4-3-0.png" medium="image" type="image/png" />
     </item>
     <item>
       <title>NexCode IDE v4.3.0: Node.js Extension Host, Web Extensions &amp; a VS Code–Class Workbench</title>
@@ -19,17 +28,17 @@
       <guid isPermaLink="false">2026-12-28-Update-Nexcode</guid>
       <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
       <description>NexCode IDE 4.3.0 introduces an isolated Node.js Extension Host, IndexedDB-backed Web Extensions, live Git gutter &amp; quick diff peek, a real-time PROBLEMS diagnostics panel, and major startup stability fixes.</description>
-      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/28-12-2026/Nexcode-4.3.0.png" type="image/png" length="0"/>
-      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/28-12-2026/Nexcode-4.3.0.png" medium="image"/>
+      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/28-12-2026/nexcode-4-3-0.png" length="22996" type="image/png" />
+      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/28-12-2026/nexcode-4-3-0.png" medium="image" type="image/png" />
     </item>
     <item>
       <title>Research: Moving our browser from Python to C++</title>
       <link>https://hyggshi-os-website.pages.dev/post.html?slug=2026-11-14-Research-browser</link>
       <guid isPermaLink="false">2026-11-14-Research-browser</guid>
       <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Our browser started as Python + Qt WebEngine. We&apos;re researching a rewrite of the core in C++ with the same Qt WebEngine underneath. Same UI, same features, a different foundation. No release date yet.</description>
-      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/14-11-2026/browser1.svg" type="image/png" length="0"/>
-      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/14-11-2026/browser1.svg" medium="image"/>
+      <description>Our browser started as Python + Qt WebEngine. We're researching a rewrite of the core in C++ with the same Qt WebEngine underneath. Same UI, same features, a different foundation. No release date yet.</description>
+      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/14-11-2026/browser1.svg" length="3164104" type="image/jpeg" />
+      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/14-11-2026/browser1.svg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Introducing HFD — Hyggshi Framework Desktop</title>
@@ -37,17 +46,17 @@
       <guid isPermaLink="false">2026-10-24-Release-HFD</guid>
       <pubDate>Sat, 24 Oct 2026 00:00:00 GMT</pubDate>
       <description>HFD is a desktop app framework built entirely in-house: a Go runtime on GTK3 + WebKitGTK, a zero-dependency TypeScript CLI, and type-safe bindings. No Wails, no Tauri, no Electron. v0.2.0 is out for Linux.</description>
-      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/24-10-2026/HFD1.svg" type="image/png" length="0"/>
-      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/24-10-2026/HFD1.svg" medium="image"/>
+      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/24-10-2026/HFD1.svg" length="28803" type="image/jpeg" />
+      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/24-10-2026/HFD1.svg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Hyggshi OS Debian Edition — A New Base, A New Direction</title>
       <link>https://hyggshi-os-website.pages.dev/post.html?slug=2026-08-27-OS</link>
       <guid isPermaLink="false">2026-08-27-OS</guid>
       <pubDate>Thu, 27 Aug 2026 00:00:00 GMT</pubDate>
-      <description>We&apos;re splitting Hyggshi OS into two editions. Meet the Debian-based edition — the research-first, DIY branch of the ecosystem.</description>
-      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/27-08-2026/OS-1.png" type="image/png" length="0"/>
-      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/27-08-2026/OS-1.png" medium="image"/>
+      <description>We're splitting Hyggshi OS into two editions. Meet the Debian-based edition — the research-first, DIY branch of the ecosystem.</description>
+      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/27-08-2026/OS-1.png" length="1236023" type="image/png" />
+      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/27-08-2026/OS-1.png" medium="image" type="image/png" />
     </item>
     <item>
       <title>New ?</title>
@@ -55,8 +64,8 @@
       <guid isPermaLink="false">2026-07-28-New-OS</guid>
       <pubDate>Tue, 28 Jul 2026 00:00:00 GMT</pubDate>
       <description>uh?</description>
-      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/28-07-2026/OS1.png" type="image/png" length="0"/>
-      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/28-07-2026/OS1.png" medium="image"/>
+      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/28-07-2026/OS1.png" length="514475" type="image/png" />
+      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/28-07-2026/OS1.png" medium="image" type="image/png" />
     </item>
     <item>
       <title>Chat AI New Update in Hyggshi OS Web Edition</title>
@@ -64,8 +73,8 @@
       <guid isPermaLink="false">2026-07-22-Update-ChatAI</guid>
       <pubDate>Wed, 22 Jul 2026 00:00:00 GMT</pubDate>
       <description>Chat AI just got a major upgrade — image generation, collections, favorites, and a smoother multi-model chat experience.</description>
-      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/22-07-2026/ChatAI1.png" type="image/png" length="0"/>
-      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/22-07-2026/ChatAI1.png" medium="image"/>
+      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/22-07-2026/ChatAI1.png" length="1253958" type="image/png" />
+      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/22-07-2026/ChatAI1.png" medium="image" type="image/png" />
     </item>
     <item>
       <title>Game cross-platform</title>
@@ -73,17 +82,8 @@
       <guid isPermaLink="false">2026-07-18-New-UVZ</guid>
       <pubDate>Sat, 18 Jul 2026 00:00:00 GMT</pubDate>
       <description>cross-platform, huh?</description>
-      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/18-07-2026/cross-platform.png" type="image/png" length="0"/>
-      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/18-07-2026/cross-platform.png" medium="image"/>
-    </item>
-    <item>
-      <title>New Game</title>
-      <link>https://hyggshi-os-website.pages.dev/post.html?slug=2026-07-17-New-Game</link>
-      <guid isPermaLink="false">2026-07-17-New-Game</guid>
-      <pubDate>Fri, 17 Jul 2026 00:00:00 GMT</pubDate>
-      <description>A new game, huh?</description>
-      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/17-07-2026/Game1.png" type="image/png" length="0"/>
-      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/17-07-2026/Game1.png" medium="image"/>
+      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/18-07-2026/cross-platform.png" length="1533143" type="image/png" />
+      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/18-07-2026/cross-platform.png" medium="image" type="image/png" />
     </item>
     <item>
       <title>Game cross-platform</title>
@@ -91,8 +91,17 @@
       <guid isPermaLink="false">2026-07-17-New-UVZ</guid>
       <pubDate>Fri, 17 Jul 2026 00:00:00 GMT</pubDate>
       <description>cross-platform, huh?</description>
-      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/18-07-2026/cross-platform.png" type="image/png" length="0"/>
-      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/18-07-2026/cross-platform.png" medium="image"/>
+      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/18-07-2026/cross-platform.png" length="1533143" type="image/png" />
+      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/18-07-2026/cross-platform.png" medium="image" type="image/png" />
+    </item>
+    <item>
+      <title>New Game</title>
+      <link>https://hyggshi-os-website.pages.dev/post.html?slug=2026-07-17-New-Game</link>
+      <guid isPermaLink="false">2026-07-17-New-Game</guid>
+      <pubDate>Fri, 17 Jul 2026 00:00:00 GMT</pubDate>
+      <description>A new game, huh?</description>
+      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/17-07-2026/Game1.png" length="442552" type="image/png" />
+      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/17-07-2026/Game1.png" medium="image" type="image/png" />
     </item>
     <item>
       <title>Introducing Emojis on Zashi</title>
@@ -100,8 +109,8 @@
       <guid isPermaLink="false">2026-07-14-Update-zashi</guid>
       <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
       <description>Are you using a laptop or PC? You already have hundreds of emojis built in. No need to search &quot;emoji website&quot; every time. 😭</description>
-      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/14-07-2026/Zashi1.png" type="image/png" length="0"/>
-      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/14-07-2026/Zashi1.png" medium="image"/>
+      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/14-07-2026/Zashi1.png" length="1557597" type="image/png" />
+      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/14-07-2026/Zashi1.png" medium="image" type="image/png" />
     </item>
     <item>
       <title>The expansion of the Hyggshi OS Web Edition desktop web community.</title>
@@ -109,8 +118,8 @@
       <guid isPermaLink="false">2026-07-13-Research</guid>
       <pubDate>Mon, 13 Jul 2026 00:00:00 GMT</pubDate>
       <description>What happened to Hyggshi OS Web Edition?</description>
-      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/13-07-2026/WEBOS.jpg" type="image/png" length="0"/>
-      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/13-07-2026/WEBOS.jpg" medium="image"/>
+      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/13-07-2026/WEBOS.jpg" length="92044" type="image/jpeg" />
+      <media:content url="https://hyggshi-os-website.pages.dev/Resources/posts/13-07-2026/WEBOS.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Introducing Content Certificates for Hyggshi OS</title>
@@ -118,8 +127,8 @@
       <guid isPermaLink="false">2026-07-10-Safety-HDMCARST</guid>
       <pubDate>Tue, 07 Jul 2026 00:00:00 GMT</pubDate>
       <description>Content certificates provide a transparent way to verify the origin, ownership, and licensing information of assets shared across the entire Hyggshi OS ecosystem.</description>
-      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/CC.png" type="image/png" length="0"/>
-      <media:content url="https://hyggshi-os-website.pages.dev/Resources/CC.png" medium="image"/>
+      <enclosure url="https://hyggshi-os-website.pages.dev/Resources/CC.png" length="590236" type="image/png" />
+      <media:content url="https://hyggshi-os-website.pages.dev/Resources/CC.png" medium="image" type="image/png" />
     </item>
   </channel>
 </rss>
