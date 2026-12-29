@@ -6,8 +6,8 @@
     <description>Hyggshi OS latest updates</description>
     <item>
       <title>NexCode IDE v4.3.1: Linux Packaging & chrome-sandbox Hotfix</title>
-      <link>https://hyggshi-os-website.pages.dev/post.html?slug=2026-12-29-Update-fix-Nexcode</link>
-      <guid isPermaLink="false">2026-12-29-Update-fix-Nexcode</guid>
+      <link>https://hyggshi-os-website.pages.dev/post.html?slug=2026-12-29-fix-Nexcode</link>
+      <guid isPermaLink="false">2026-12-29-fix-Nexcode</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
       <description>NexCode IDE 4.3.1 fixes missing runtime dependency fflate in packaged builds and configures chrome-sandbox SUID permissions cleanly on Ubuntu 24.04+ and other Linux distributions.</description>
       <enclosure url="https://hyggshi-os-website.pages.dev/Resources/posts/29-12-2026/Nexcode-4.3.1.png" type="image/png" length="0"/>
